@@ -65,7 +65,7 @@ class Tile(pg.sprite.Sprite):
         self.rect.y = -SIZE[1]
 
         # если плитка соприкосается с другими плитками, переставить её на свободную дорожку
-        while pg.sprite.spritecollide(self, screen_notes, False):
+        while pg.sprite.spritecollide(self, screen_notes, True):
             self.rect.x = random.randint(0, 3) * SIZE[0] // 4
 
         self.played = False
@@ -134,7 +134,7 @@ class Song:
 
 screen = pg.display.set_mode(SIZE)
 
-fps = 500
+fps = 600
 clock = pg.time.Clock()
 
 next_note = 0  # номер ноты, которую нужно сыграть следующей
